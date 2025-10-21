@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Dashboard de Monitoramento IoT</h1>
+  <p>Veja em tempo real os sensores da Smart Bakery 4.0 — fornos, energia e ocupação da loja.</p>
+
+  <!-- Cards de status -->
+  <div class="kpi-boxes">
+    <div class="kpi-box">
+      <div class="kpi-title">Temperatura do Forno</div>
+      <div class="kpi-value" id="tempValue">-- °C</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Consumo de Energia</div>
+      <div class="kpi-value" id="energyValue">-- kWh</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-title">Ocupação da Loja</div>
+      <div class="kpi-value" id="occupValue">--%</div>
+    </div>
+  </div>
+
+  <!-- Gráficos -->
+  <div class="card">
+    <h2>Temperatura dos Fornos (°C)</h2>
+    <canvas id="tempChart" width="400" height="150"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Consumo de Energia (kWh)</h2>
+    <canvas id="energyChart" width="400" height="150"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Ocupação da Loja (%)</h2>
+    <canvas id="occupChart" width="400" height="150"></canvas>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
